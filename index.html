@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>برای سارا، فرشته‌ی زمینی ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Vazirmatn", "Tahoma", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #fdf6f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        position: relative;
+        padding: 20px 0;
+      }
+
+      /* پس‌زمینه جادویی و باران گلبرگ‌ها */
+      .bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 182, 193, 0.4),
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 218, 185, 0.4),
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 50%,
+            rgba(255, 240, 245, 0.6),
+            transparent 70%
+          );
+        z-index: 1;
+      }
+
+      /* ذرات معلق (قلب‌ها و ستاره‌ها) */
+      .floating-heart {
+        position: fixed;
+        font-size: 20px;
+        color: rgba(255, 105, 180, 0.6);
+        animation: floatUp 8s linear infinite;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(0deg) scale(0.8);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* کارت اصلی سایت */
+      .main-container {
+        position: relative;
+        z-index: 10;
+        width: 92%;
+        max-width: 800px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(15px);
+        border-radius: 35px;
+        padding: 40px 30px;
+        box-shadow:
+          0 20px 50px rgba(220, 100, 150, 0.15),
+          inset 0 0 15px rgba(255, 255, 255, 0.8);
+        border: 2px solid rgba(255, 200, 220, 0.6);
+        text-align: center;
+      }
+
+      /* تیتر اصلی با آبرنگ و کادر طلایی نرم */
+      .header-title {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #7a3a3a;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        letter-spacing: -0.5px;
+      }
+
+      /* بخش محتوای اصلی (عکس + قلب + گل) */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      @media (max-width: 768px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* قاب عکس سارا با هاله رویایی */
+      .photo-frame {
+        position: relative;
+        border-radius: 50% 50% 40% 40%;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+        border: 6px solid #fff;
+        background: #fff;
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: inherit;
+        transition: transform 0.5s ease;
+      }
+
+      .photo-frame:hover img {
+        transform: scale(1.05);
+      }
+
+      /* قلب درخشان سه بعدی متحرک مرکز */
+      .heart-3d-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 15px 0;
+      }
+
+      .heart-3d {
+        font-size: 90px;
+        display: inline-block;
+        animation: pulseGlow 1.6s infinite ease-in-out;
+        cursor: pointer;
+        filter: drop-shadow(0 10px 20px rgba(255, 105, 180, 0.5));
+      }
+
+      @keyframes pulseGlow {
+        0% {
+          transform: scale(1) rotate(0deg);
+          filter: drop-shadow(0 5px 15px rgba(255, 105, 180, 0.4));
+        }
+        50% {
+          transform: scale(1.25) rotate(-3deg);
+          filter: drop-shadow(0 15px 30px rgba(255, 20, 147, 0.8));
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          filter: drop-shadow(0 5px 15px rgba(255, 105, 180, 0.4));
+        }
+      }
+
+      /* دسته گل بزرگ آبرنگی */
+      .bouquet-container {
+        text-align: center;
+      }
+
+      .bouquet-icon {
+        font-size: 110px;
+        animation: floatFlower 4s infinite ease-in-out;
+        filter: drop-shadow(0 12px 20px rgba(219, 112, 147, 0.3));
+      }
+
+      @keyframes floatFlower {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-12px) rotate(4deg);
+        }
+      }
+
+      /* متن پیام عاشقانه */
+      .message-box {
+        background: rgba(255, 250, 245, 0.9);
+        border: 2px dashed rgba(225, 150, 170, 0.5);
+        border-radius: 20px;
+        padding: 25px;
+        margin: 20px auto;
+        position: relative;
+      }
+
+      .message-title {
+        font-size: 1.6rem;
+        color: #a85d68;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .message-text {
+        color: #5a4044;
+        font-size: 1.15rem;
+        line-height: 2;
+        font-weight: 400;
+      }
+
+      /* منوی پایین مشابه عکس */
+      .nav-footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(230, 180, 190, 0.4);
+        font-size: 1rem;
+        color: #7a5258;
+        font-weight: 700;
+      }
+
+      .nav-item {
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .nav-item:hover {
+        color: #d63384;
+      }
+
+      .signature {
+        margin-top: 15px;
+        font-size: 1.2rem;
+        color: #a84359;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-overlay"></div>
+
+    <!-- ایجاد عناصر معلق در صفحه -->
+    <script>
+      const symbols = ["💖", "🌸", "✨", "💕", "🌷", "✨"];
+      for (let i = 0; i < 25; i++) {
+        let elem = document.createElement("div");
+        elem.className = "floating-heart";
+        elem.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        elem.style.left = Math.random() * 100 + "vw";
+        elem.style.animationDelay = Math.random() * 6 + "s";
+        elem.style.fontSize = Math.random() * 15 + 15 + "px";
+        document.body.appendChild(elem);
+      }
+    </script>
+
+    <div class="main-container">
+      <!-- تیتر بالا -->
+      <h1 class="header-title">تقدیم به سارا، فرشته‌ی زمینی ❤️</h1>
+
+      <div class="content-grid">
+        <!-- عکس سلین -->
+        <div class="photo-frame">
+          <!-- عکس سلین را با نام sara.jpg در کنار فایل بگذارید -->
+          <img src="sara.jpg" alt="سلین قشنگم" />
+        </div>
+
+        <!-- بخش قلب و گل -->
+        <div>
+          <div class="heart-3d-wrapper">
+            <div class="heart-3d">💎💖</div>
+          </div>
+          <div class="bouquet-container">
+            <div class="bouquet-icon">💐</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- متن اختصاصی -->
+      <div class="message-box">
+        <div class="message-title">دخترک اکوری پکوری 💕✨</div>
+        <p class="message-text">
+          برای سارای عزیزم، اسفند ماهی ناناز و خوشگل دخملی که دوسش دارم.تقدیم با
+          عشق. بوسسسس<br />
+        </p>
+      </div>
+
+      <!-- منوی پایینی -->
+      <div class="nav-footer">
+        <span class="nav-item">💐 صفحه اصلی</span>
+        <span>💖</span>
+
+        <span class="nav-item">درباره ما 💐</span>
+      </div>
+
+      <div class="signature">ساخته شده با عشق از طرف ممد</div>
+    </div>
+  </body>
+</html>
